@@ -6,10 +6,13 @@ import { BUSINESS } from "@/lib/constants";
 type Status = "idle" | "loading" | "success" | "error";
 
 const inputClass =
-  "w-full bg-[#1c1610] border border-[#2e2620] text-[#f5f0e8] rounded-sm px-4 py-3 text-sm font-[var(--font-inter)] focus:outline-none focus:ring-1 focus:ring-[#c9a84c] transition-all placeholder:text-[#9e9282]/50";
+  "w-full bg-[#1c1610]/92 border border-[#2e2620] text-[#f5f0e8] rounded-sm px-4 py-3 text-sm font-[var(--font-inter)] outline-none transition-all duration-500 placeholder:text-[#9e9282]/45 hover:border-[#c9a84c]/28 focus:border-[#c9a84c]/70 focus:bg-[#211911] focus:ring-1 focus:ring-[#c9a84c]/55 focus:shadow-[0_0_0_4px_rgba(201,168,76,0.055)] disabled:cursor-not-allowed disabled:opacity-60";
 
 const labelClass =
   "block text-[#9e9282] text-xs uppercase tracking-[0.15em] font-medium mb-2 font-[var(--font-inter)]";
+
+const submitClass =
+  "relative w-full overflow-hidden bg-[#c9a84c] text-[#120e0a] font-[var(--font-inter)] font-semibold text-sm tracking-wide py-3.5 px-8 rounded-sm transition-all duration-500 cursor-pointer shadow-[0_14px_40px_rgba(201,168,76,0.12)] before:absolute before:inset-0 before:-translate-x-full before:bg-[linear-gradient(110deg,transparent,rgba(255,255,255,0.24),transparent)] before:transition-transform before:duration-700 hover:bg-[#e8c96a] hover:shadow-[0_18px_54px_rgba(201,168,76,0.2)] hover:before:translate-x-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#e8c96a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#120e0a] disabled:cursor-not-allowed disabled:opacity-60";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -109,9 +112,11 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full bg-[#c9a84c] hover:bg-[#e8c96a] disabled:opacity-60 disabled:cursor-not-allowed text-[#120e0a] font-[var(--font-inter)] font-semibold text-sm tracking-wide py-3.5 px-8 rounded-sm transition-all duration-200 cursor-pointer"
+        className={submitClass}
       >
-        {status === "loading" ? "Verzenden…" : "Verstuur bericht"}
+        <span className="relative z-10">
+          {status === "loading" ? "Verzenden..." : "Verstuur bericht"}
+        </span>
       </button>
     </form>
   );

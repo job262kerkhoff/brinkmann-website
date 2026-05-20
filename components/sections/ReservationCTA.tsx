@@ -1,48 +1,126 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { BUSINESS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 
+const routes = [
+  {
+    label: "Tafel reserveren",
+    detail: "Lunch, diner of borrel aan de Grote Markt.",
+    href: "/reserveren",
+    cta: "Reserveer online →",
+  },
+  {
+    label: "Vandaag langskomen",
+    detail: "Bel direct voor beschikbaarheid op korte termijn.",
+    href: BUSINESS.phoneHref,
+    cta: "Bel direct →",
+  },
+  {
+    label: "Groep of besloten diner",
+    detail: "Voor 10+ gasten, familie, zakelijk of privé.",
+    href: "/zaalverhuur",
+    cta: "Bekijk mogelijkheden →",
+  },
+] as const;
+
+const routeCardClass =
+  "group flex min-h-52 flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#c9a84c]/8";
+
 export default function ReservationCTA() {
+  const prefersReducedMotion = useReducedMotion();
+  const reveal = prefersReducedMotion
+    ? { initial: false, whileInView: undefined }
+    : { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 } };
+
   return (
-    <section className="py-24 md:py-32 bg-[#1c1610] border-y border-[#2e2620]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="relative overflow-hidden border-y border-[#2e2620] bg-[#160f0a] py-24 md:py-32">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgba(201,168,76,0.14),transparent_27%),linear-gradient(180deg,#1c1610_0%,#120e0a_100%)]" />
+      <div className="relative mx-auto max-w-6xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          {...reveal}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
-          className="text-center"
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
         >
-          {/* Decorative rule */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <div className="h-px w-16 bg-[#c9a84c]/40" />
-            <div className="w-1 h-1 bg-[#c9a84c] rounded-full" />
-            <div className="h-px w-16 bg-[#c9a84c]/40" />
+          <div>
+            <div className="mb-8 flex items-center gap-4">
+              <div className="h-px w-14 bg-[#c9a84c]/45" />
+              <div className="h-1 w-1 rounded-full bg-[#c9a84c]" />
+            </div>
+            <p className="mb-4 font-[var(--font-inter)] text-xs font-medium uppercase tracking-[0.24em] text-[#c9a84c]">
+              Reserveren
+            </p>
+            <h2 className="mb-6 font-[var(--font-playfair)] text-4xl leading-[1.04] text-[#f5f0e8] md:text-5xl">
+              Kies het moment, wij zorgen voor de tafel.
+            </h2>
+            <p className="max-w-md font-[var(--font-inter)] text-base font-light leading-relaxed text-[#b8aa99] md:text-lg">
+              Voor een rustige lunch, een avond met vrienden of een besloten
+              gezelschap. Online reserveren kan altijd; voor vandaag helpt ons
+              team u graag telefonisch.
+            </p>
           </div>
 
-          <h2 className="font-[var(--font-playfair)] text-4xl md:text-5xl text-[#f5f0e8] leading-tight mb-5">
-            Reserveer uw tafel
-          </h2>
-          <p className="text-[#9e9282] text-lg font-[var(--font-inter)] font-light leading-relaxed max-w-xl mx-auto mb-10">
-            Kom langs voor een lunch, diner of een gezellig drankje. Wij
-            reserveren graag een tafel voor u.
-          </p>
+          <div className="grid grid-cols-1 border border-[#c9a84c]/20 bg-[#120e0a]/54 shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:grid-cols-3">
+            {routes.map((route, index) => {
+              const className = `${routeCardClass} ${
+                index > 0 ? "border-t border-[#2e2620] md:border-l md:border-t-0" : ""
+              }`;
+              const content = (
+                <>
+                  <div>
+                    <p className="mb-4 font-[var(--font-inter)] text-[0.66rem] font-medium uppercase tracking-[0.2em] text-[#c9a84c]">
+                      0{index + 1}
+                    </p>
+                    <h3 className="font-[var(--font-playfair)] text-2xl leading-tight text-[#f5f0e8]">
+                      {route.label}
+                    </h3>
+                    <p className="mt-4 font-[var(--font-inter)] text-sm leading-relaxed text-[#9e9282]">
+                      {route.detail}
+                    </p>
+                  </div>
+                  <span className="mt-8 font-[var(--font-inter)] text-sm font-medium tracking-wide text-[#c9a84c] transition-colors duration-300 group-hover:text-[#e8c96a]">
+                    {route.cta}
+                  </span>
+                </>
+              );
 
-          <Button href="/reserveren" variant="gold" size="lg">
-            Reserveer nu
+              if (route.href.startsWith("tel:")) {
+                return (
+                  <a key={route.label} href={route.href} className={className}>
+                    {content}
+                  </a>
+                );
+              }
+
+              return (
+                <Link key={route.label} href={route.href} className={className}>
+                  {content}
+                </Link>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        <motion.div
+          {...reveal}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{
+            duration: 0.85,
+            delay: prefersReducedMotion ? 0 : 0.12,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mt-10 flex flex-col gap-4 border-t border-[#2e2620] pt-8 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="font-[var(--font-inter)] text-sm leading-relaxed text-[#9e9282]">
+            Liever persoonlijk afstemmen? Bel {BUSINESS.phone} of stuur ons uw
+            aanvraag.
+          </p>
+          <Button href="/reserveren" variant="gold" size="md">
+            Reserveer online
           </Button>
-
-          <p className="mt-5 text-[#9e9282] text-sm font-[var(--font-inter)]">
-            Of bel ons:{" "}
-            <a
-              href={BUSINESS.phoneHref}
-              className="text-[#c9a84c] hover:text-[#e8c96a] transition-colors duration-200"
-            >
-              {BUSINESS.phone}
-            </a>
-          </p>
         </motion.div>
       </div>
     </section>

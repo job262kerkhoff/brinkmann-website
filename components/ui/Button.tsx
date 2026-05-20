@@ -31,6 +31,8 @@ const sizes = {
   lg: "px-9 py-4 text-base",
 };
 
+const MotionLink = motion(Link);
+
 export default function Button({
   href,
   onClick,
@@ -51,17 +53,14 @@ export default function Button({
 
   if (href) {
     return (
-      <motion.div {...motionProps} className="inline-block">
-        <Link
-          href={href}
-          className={classes}
-          {...(external
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
-        >
-          {children}
-        </Link>
-      </motion.div>
+      <MotionLink
+        {...motionProps}
+        href={href}
+        className={classes}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {children}
+      </MotionLink>
     );
   }
 

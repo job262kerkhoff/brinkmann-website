@@ -1,100 +1,192 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { IMAGES, BUSINESS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 
+const HERO_VIDEO_SRC = "/video/hero.mp4";
+const DESKTOP_VIDEO_QUERY = "(min-width: 768px)";
+
 export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
+  const [desktopVideoAllowed, setDesktopVideoAllowed] = useState(false);
+  const [videoAvailable, setVideoAvailable] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDesktopVideoAllowed(false);
+      return;
+    }
+
+    const mediaQuery = window.matchMedia(DESKTOP_VIDEO_QUERY);
+    const updateVideoPreference = () => {
+      setDesktopVideoAllowed(mediaQuery.matches);
+      setVideoReady(false);
+    };
+
+    updateVideoPreference();
+    mediaQuery.addEventListener("change", updateVideoPreference);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateVideoPreference);
+    };
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!desktopVideoAllowed || prefersReducedMotion) {
+      setVideoAvailable(false);
+      setVideoReady(false);
+      return;
+    }
+
+    let active = true;
+
+    fetch(HERO_VIDEO_SRC, { method: "HEAD", cache: "no-store" })
+      .then((response) => {
+        if (active) {
+          setVideoAvailable(response.ok);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setVideoAvailable(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [desktopVideoAllowed, prefersReducedMotion]);
+
+  const shouldLoadVideo =
+    desktopVideoAllowed && videoAvailable && !prefersReducedMotion;
+  const entrance = prefersReducedMotion
+    ? { initial: false, animate: undefined }
+    : {
+        initial: { y: 18, filter: "blur(1.5px)" },
+        animate: { y: 0, filter: "blur(0px)" },
+      };
+
   return (
-    <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <Image
-        src={IMAGES.hero}
-        alt="Interieur Grand Café Brinkmann"
-        fill
-        priority
-        className="object-cover object-center"
-        sizes="100vw"
-      />
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/55 z-10" />
-
-      {/* Content */}
-      <div className="relative z-20 text-center px-6 max-w-4xl mx-auto">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-[#c9a84c] uppercase tracking-[0.3em] text-xs md:text-sm font-[var(--font-inter)] font-medium mb-6"
-        >
-          Grote Markt 13 &middot; Haarlem &middot; Sinds {BUSINESS.founded}
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-[var(--font-playfair)] text-5xl md:text-6xl lg:text-7xl text-[#f5f0e8] leading-tight mb-6"
-        >
-          {BUSINESS.tagline}
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="text-[#f5f0e8]/80 text-lg md:text-xl font-[var(--font-inter)] font-light mb-10 max-w-xl mx-auto leading-relaxed"
-        >
-          Ontbijt, lunch, diner en borrel — aan het mooiste plein van Haarlem.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-        >
-          <Button href="/reserveren" variant="gold" size="lg">
-            Reserveer een tafel
-          </Button>
-          <Button href="/menu" variant="ghost" size="lg">
-            Bekijk de menukaart
-          </Button>
-        </motion.div>
+    <section className="relative min-h-[760px] h-[100svh] w-full overflow-hidden">
+      <div
+        className={`absolute inset-0 ${prefersReducedMotion ? "" : "hero-still-drift"}`}
+      >
+        <Image
+          src={IMAGES.hero}
+          alt="Interieur Grand Café Brinkmann"
+          fill
+          priority
+          className="object-cover object-[58%_center] md:object-center"
+          sizes="100vw"
+        />
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
-      >
-        <span className="text-[#9e9282] text-xs uppercase tracking-[0.2em] font-[var(--font-inter)]">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+      {shouldLoadVideo && (
+        <video
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1800ms] ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+          poster={IMAGES.hero}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          onCanPlay={() => setVideoReady(true)}
+          onError={() => setVideoReady(false)}
         >
-          <svg
-            width="16"
-            height="24"
-            viewBox="0 0 16 24"
-            fill="none"
-            className="text-[#c9a84c]"
-          >
-            <path
-              d="M8 0v18M1 11l7 7 7-7"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </motion.div>
-      </motion.div>
+          <source src={HERO_VIDEO_SRC} type="video/mp4" />
+        </video>
+      )}
+
+      <div className="absolute inset-0 bg-[#120e0a]/35 z-10" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,14,10,0.92)_0%,rgba(18,14,10,0.68)_34%,rgba(18,14,10,0.26)_68%,rgba(18,14,10,0.54)_100%)] z-10" />
+      <div
+        className={`absolute inset-0 bg-[radial-gradient(circle_at_68%_35%,rgba(201,168,76,0.22),transparent_32%),linear-gradient(180deg,rgba(18,14,10,0.20)_0%,rgba(18,14,10,0.18)_48%,rgba(18,14,10,0.92)_100%)] z-10 ${
+          prefersReducedMotion ? "" : "hero-overlay-drift"
+        }`}
+      />
+
+      <div className="relative z-20 flex min-h-[760px] h-[100svh] items-end md:items-center">
+        <div className="max-w-6xl mx-auto w-full px-6 pb-20 pt-28 md:pb-0">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.68fr)_minmax(260px,0.32fr)] gap-12 lg:gap-16 items-end">
+            <motion.div
+              {...entrance}
+              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-3xl text-left"
+            >
+              <p className="text-[#c9a84c] uppercase tracking-[0.28em] text-[0.7rem] md:text-xs font-[var(--font-inter)] font-medium mb-5">
+                Grote Markt 13 · Haarlem · Sinds {BUSINESS.founded}
+              </p>
+
+              <h1
+                className="font-[var(--font-playfair)] text-[3.7rem] sm:text-6xl md:text-7xl lg:text-8xl text-[#f5f0e8] leading-[0.94] mb-7 max-w-4xl"
+                aria-label="Grand Café Brinkmann"
+              >
+                Grand Café{" "}
+                <span className="block">Brinkmann</span>
+              </h1>
+
+              <p className="font-[var(--font-playfair)] text-2xl md:text-3xl text-[#e8c96a] leading-snug mb-5">
+                De huiskamer van Haarlem.
+              </p>
+
+              <p className="text-[#f5f0e8]/78 text-base md:text-lg font-[var(--font-inter)] font-light leading-relaxed max-w-xl mb-9">
+                Al meer dan 140 jaar aan het plein voor koffie, lunch, diner en
+                borrel onder het zachte licht van een klassiek grand café.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+                <Button href="/reserveren" variant="gold" size="lg">
+                  Reserveer een tafel
+                </Button>
+                <Link
+                  href="/menu"
+                  className="inline-flex items-center font-[var(--font-inter)] text-sm font-medium text-[#f5f0e8]/70 transition-colors duration-200 hover:text-[#c9a84c]"
+                >
+                  Bekijk de menukaart →
+                </Link>
+              </div>
+            </motion.div>
+
+            <motion.aside
+              {...entrance}
+              transition={{
+                duration: 1.05,
+                delay: prefersReducedMotion ? 0 : 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="hidden lg:block border-l border-[#c9a84c]/35 pl-7 pb-2"
+              aria-label="Grand Café Brinkmann in het kort"
+            >
+              <p className="text-[#c9a84c] uppercase tracking-[0.22em] text-[0.68rem] font-[var(--font-inter)] font-medium mb-4">
+                Grand café sinds 1879
+              </p>
+              <p className="font-[var(--font-playfair)] text-2xl text-[#f5f0e8] leading-snug mb-4">
+                Historisch karakter, midden in de stad.
+              </p>
+              <p className="text-[#9e9282] text-sm leading-relaxed font-[var(--font-inter)]">
+                Ontbijt, lunch, diner, borrel en besloten momenten op een van
+                de meest herkenbare plekken van Haarlem.
+              </p>
+            </motion.aside>
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute bottom-7 left-6 right-6 z-20 hidden md:flex items-center justify-between pointer-events-none">
+        <div className="h-px flex-1 bg-[#c9a84c]/25" />
+        <p className="mx-5 text-[#9e9282] text-[0.65rem] uppercase tracking-[0.24em] font-[var(--font-inter)]">
+          Haarlem · Grand café · Grote Markt
+        </p>
+        <div className="h-px flex-1 bg-[#c9a84c]/25" />
+      </div>
     </section>
   );
 }

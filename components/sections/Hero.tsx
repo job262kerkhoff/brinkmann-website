@@ -9,6 +9,27 @@ import Button from "@/components/ui/Button";
 
 const HERO_VIDEO_SRC = "/video/hero.mp4";
 const DESKTOP_VIDEO_QUERY = "(min-width: 768px)";
+const cinematicEase = [0.16, 1, 0.3, 1] as const;
+
+const heroSequence = {
+  initial: {},
+  animate: {
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.22,
+    },
+  },
+};
+
+const heroReveal = {
+  initial: { opacity: 0, y: 24, filter: "blur(3px)" },
+  animate: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 1.05, ease: cinematicEase },
+  },
+};
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -64,11 +85,11 @@ export default function Hero() {
 
   const shouldLoadVideo =
     desktopVideoAllowed && videoAvailable && !prefersReducedMotion;
-  const entrance = prefersReducedMotion
+  const asideEntrance = prefersReducedMotion
     ? { initial: false, animate: undefined }
     : {
-        initial: { y: 18, filter: "blur(1.5px)" },
-        animate: { y: 0, filter: "blur(0px)" },
+        initial: { opacity: 0, y: 22, filter: "blur(2px)" },
+        animate: { opacity: 1, y: 0, filter: "blur(0px)" },
       };
 
   return (
@@ -108,59 +129,82 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[#120e0a]/35 z-10" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,14,10,0.92)_0%,rgba(18,14,10,0.68)_34%,rgba(18,14,10,0.26)_68%,rgba(18,14,10,0.54)_100%)] z-10" />
       <div
-        className={`absolute inset-0 bg-[radial-gradient(circle_at_68%_35%,rgba(201,168,76,0.22),transparent_32%),linear-gradient(180deg,rgba(18,14,10,0.20)_0%,rgba(18,14,10,0.18)_48%,rgba(18,14,10,0.92)_100%)] z-10 ${
+        className={`absolute inset-0 bg-[radial-gradient(circle_at_68%_35%,rgba(201,168,76,0.20),transparent_32%),linear-gradient(180deg,rgba(18,14,10,0.18)_0%,rgba(18,14,10,0.18)_48%,rgba(18,14,10,0.92)_100%)] z-10 ${
           prefersReducedMotion ? "" : "hero-overlay-drift"
         }`}
       />
+      <div className="absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-[#120e0a] via-[#120e0a]/72 to-transparent" />
 
       <div className="relative z-20 flex min-h-[760px] h-[100svh] items-end md:items-center">
         <div className="max-w-6xl mx-auto w-full px-6 pb-20 pt-28 md:pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.68fr)_minmax(260px,0.32fr)] gap-12 lg:gap-16 items-end">
             <motion.div
-              {...entrance}
-              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              variants={prefersReducedMotion ? undefined : heroSequence}
+              initial={prefersReducedMotion ? false : "initial"}
+              animate={prefersReducedMotion ? undefined : "animate"}
               className="max-w-3xl text-left"
             >
-              <p className="text-[#c9a84c] uppercase tracking-[0.28em] text-[0.7rem] md:text-xs font-[var(--font-inter)] font-medium mb-5">
+              <motion.p
+                variants={heroReveal}
+                className="text-[#c9a84c] uppercase tracking-[0.28em] text-[0.7rem] md:text-xs font-[var(--font-inter)] font-medium mb-5"
+              >
                 Grote Markt 13 · Haarlem · Sinds {BUSINESS.founded}
-              </p>
+              </motion.p>
 
-              <h1
+              <motion.h1
+                variants={heroReveal}
                 className="font-[var(--font-playfair)] text-[3.7rem] sm:text-6xl md:text-7xl lg:text-8xl text-[#f5f0e8] leading-[0.94] mb-7 max-w-4xl"
                 aria-label="Grand Café Brinkmann"
               >
                 Grand Café{" "}
                 <span className="block">Brinkmann</span>
-              </h1>
+              </motion.h1>
 
-              <p className="font-[var(--font-playfair)] text-2xl md:text-3xl text-[#e8c96a] leading-snug mb-5">
+              <motion.p
+                variants={heroReveal}
+                className="font-[var(--font-playfair)] text-2xl md:text-3xl text-[#e8c96a] leading-snug mb-5"
+              >
                 De huiskamer van Haarlem.
-              </p>
+              </motion.p>
 
-              <p className="text-[#f5f0e8]/78 text-base md:text-lg font-[var(--font-inter)] font-light leading-relaxed max-w-xl mb-9">
+              <motion.p
+                variants={heroReveal}
+                className="text-[#f5f0e8]/78 text-base md:text-lg font-[var(--font-inter)] font-light leading-relaxed max-w-xl mb-9"
+              >
                 Al meer dan 140 jaar aan het plein voor koffie, lunch, diner en
                 borrel onder het zachte licht van een klassiek grand café.
-              </p>
+              </motion.p>
 
-              <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+              <motion.div
+                variants={heroReveal}
+                className="flex flex-col sm:flex-row gap-4 sm:items-center"
+              >
                 <Button href="/reserveren" variant="gold" size="lg">
                   Reserveer een tafel
                 </Button>
                 <Link
                   href="/menu"
-                  className="inline-flex items-center font-[var(--font-inter)] text-sm font-medium text-[#f5f0e8]/70 transition-colors duration-200 hover:text-[#c9a84c]"
+                  className="group inline-flex w-fit items-center font-[var(--font-inter)] text-sm font-medium text-[#f5f0e8]/70 transition-colors duration-500 hover:text-[#c9a84c] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#e8c96a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#120e0a]"
                 >
-                  Bekijk de menukaart →
+                  <span className="relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#c9a84c] after:transition-transform after:duration-500 group-hover:after:scale-x-100">
+                    Bekijk de menukaart
+                  </span>
+                  <span
+                    className="ml-2 transition-transform duration-500 group-hover:translate-x-1"
+                    aria-hidden
+                  >
+                    →
+                  </span>
                 </Link>
-              </div>
+              </motion.div>
             </motion.div>
 
             <motion.aside
-              {...entrance}
+              {...asideEntrance}
               transition={{
-                duration: 1.05,
-                delay: prefersReducedMotion ? 0 : 0.12,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 1.15,
+                delay: prefersReducedMotion ? 0 : 0.82,
+                ease: cinematicEase,
               }}
               className="hidden lg:block border-l border-[#c9a84c]/35 pl-7 pb-2"
               aria-label="Grand Café Brinkmann in het kort"

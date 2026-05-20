@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { IMAGES } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
@@ -33,29 +33,38 @@ const cards = [
   },
 ] as const;
 
+const premiumEase = [0.16, 1, 0.3, 1] as const;
+
 const containerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.16, delayChildren: 0.08 },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
+  hidden: { opacity: 0, y: 34, filter: "blur(2px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease: premiumEase },
+  },
 };
 
 export default function MenuPreview() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section className="relative overflow-hidden bg-[#1c1610] py-24 md:py-32">
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#120e0a] to-transparent" />
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.95, ease: premiumEase }}
           className="relative mb-16 grid grid-cols-1 items-end gap-8 md:grid-cols-[0.72fr_0.28fr]"
         >
           <div>
@@ -84,9 +93,9 @@ export default function MenuPreview() {
             <motion.div
               key={card.category}
               variants={itemVariants}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.25 }}
-              className={`group overflow-hidden border border-[#2e2620] bg-[#251e16]/82 shadow-[0_20px_70px_rgba(0,0,0,0.2)] ${
+              whileHover={prefersReducedMotion ? undefined : { y: -8 }}
+              transition={{ duration: 0.48, ease: premiumEase }}
+              className={`group overflow-hidden border border-[#2e2620] bg-[#251e16]/82 shadow-[0_20px_70px_rgba(0,0,0,0.2)] transition-colors duration-500 hover:border-[#c9a84c]/28 hover:bg-[#251e16]/95 ${
                 index === 1 ? "md:mt-8" : index === 2 ? "md:mt-16" : ""
               }`}
             >
@@ -95,10 +104,10 @@ export default function MenuPreview() {
                   src={card.image}
                   alt={card.alt}
                   fill
-                  className={`object-cover ${card.objectPosition} transition-transform duration-500 group-hover:scale-105`}
+                  className={`object-cover ${card.objectPosition} transition-transform duration-[1400ms] ease-out group-hover:scale-[1.045]`}
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#251e16]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#251e16]/64 via-transparent to-transparent transition-opacity duration-700 group-hover:opacity-90" />
               </div>
               <div className="p-7">
                 <p className="text-[#c9a84c] text-xs uppercase tracking-[0.2em] font-medium mb-2 font-[var(--font-inter)]">
@@ -109,9 +118,15 @@ export default function MenuPreview() {
                 </p>
                 <Link
                   href="/menu"
-                  className="text-[#c9a84c] hover:text-[#e8c96a] text-xs font-medium tracking-wide transition-colors duration-200 font-[var(--font-inter)] inline-flex items-center gap-1.5"
+                  className="group/link text-[#c9a84c] hover:text-[#e8c96a] text-xs font-medium tracking-wide transition-colors duration-500 font-[var(--font-inter)] inline-flex items-center gap-1.5"
                 >
-                  Bekijk kaart <span aria-hidden>→</span>
+                  Bekijk kaart{" "}
+                  <span
+                    className="transition-transform duration-500 group-hover/link:translate-x-1"
+                    aria-hidden
+                  >
+                    →
+                  </span>
                 </Link>
               </div>
             </motion.div>
@@ -120,10 +135,10 @@ export default function MenuPreview() {
 
         {/* CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: premiumEase }}
           className="text-center"
         >
           <Button href="/menu" variant="ghost" size="lg">

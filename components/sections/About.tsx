@@ -33,7 +33,7 @@ export default function About() {
                 src={IMAGES.heritage}
                 alt="Uitzicht vanuit Grand Café Brinkmann op de Grote Markt in Haarlem"
                 fill
-                className="object-cover object-[52%_50%] image-cinematic-grade"
+                className="object-cover object-[52%_50%] image-cinematic-grade editorial-image-drift"
                 sizes="(max-width: 1024px) 100vw, 44vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#120e0a]/62 via-[#120e0a]/8 to-transparent" />

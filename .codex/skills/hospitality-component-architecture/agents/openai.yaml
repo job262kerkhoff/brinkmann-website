@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hospitality Component Architecture"
+  short_description: "Refactor reusable hospitality UI"
+  default_prompt: "Use $hospitality-component-architecture to improve component structure without losing the brand aesthetic."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hospitality Image Optimization"
+  short_description: "Optimize hospitality image handling"
+  default_prompt: "Use $hospitality-image-optimization to audit and improve responsive image handling for this hospitality website."

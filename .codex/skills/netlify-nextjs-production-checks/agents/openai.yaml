@@ -1,0 +1,4 @@
+interface:
+  display_name: "Netlify Next.js Production Checks"
+  short_description: "Check Netlify-ready Next.js deploys"
+  default_prompt: "Use $netlify-nextjs-production-checks to verify this Next.js hospitality site is production-ready for Netlify."

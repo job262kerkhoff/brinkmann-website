@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Hospitality SEO Audit"
+  short_description: "Audit local restaurant and venue SEO"
+  default_prompt: "Use $local-hospitality-seo-audit to improve this local hospitality website SEO structure."

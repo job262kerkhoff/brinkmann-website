@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hospitality Copy & CTA Refinement"
+  short_description: "Refine hospitality copy and CTAs"
+  default_prompt: "Use $hospitality-copy-cta-refinement to sharpen this hospitality website copy and CTA hierarchy."

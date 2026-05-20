@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Hospitality Responsive Audit"
+  short_description: "Audit mobile hospitality flows"
+  default_prompt: "Use $mobile-hospitality-responsive-audit to review mobile layout, navigation, and booking UX."

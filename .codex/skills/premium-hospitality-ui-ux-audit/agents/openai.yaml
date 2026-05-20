@@ -1,0 +1,4 @@
+interface:
+  display_name: "Premium Hospitality UI/UX Audit"
+  short_description: "Audit luxury hospitality UX and polish"
+  default_prompt: "Use $premium-hospitality-ui-ux-audit to audit this hospitality website for premium visual quality and user experience."

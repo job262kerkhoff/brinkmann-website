@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reservation Conversion Optimization"
+  short_description: "Improve booking and inquiry conversion"
+  default_prompt: "Use $reservation-conversion-optimization to improve reservation, booking, and event inquiry conversion."

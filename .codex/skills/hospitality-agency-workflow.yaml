@@ -1,0 +1,85 @@
+version: 1
+name: hospitality-agency-skill-system
+description: Reusable Codex skill system for premium hospitality and local business websites.
+project_archetype: nextjs-premium-hospitality
+default_aesthetic:
+  tone: warm-dark-luxury
+  qualities:
+    - historic
+    - atmospheric
+    - editorial
+    - local
+    - conversion-aware
+    - mobile-first
+recommended_order:
+  discovery:
+    - premium-hospitality-ui-ux-audit
+    - hospitality-component-architecture
+  content_and_conversion:
+    - hospitality-copy-cta-refinement
+    - reservation-conversion-optimization
+    - local-hospitality-seo-audit
+  implementation_quality:
+    - mobile-hospitality-responsive-audit
+    - hospitality-image-optimization
+    - accessibility-semantic-html-audit
+    - nextjs-hospitality-performance
+  launch:
+    - netlify-nextjs-production-checks
+skill_triggers:
+  premium-hospitality-ui-ux-audit:
+    - audit visual quality
+    - make it feel premium
+    - reduce template feeling
+    - improve section flow
+  hospitality-copy-cta-refinement:
+    - refine copy
+    - improve CTAs
+    - make wording less generic
+    - rewrite hospitality copy
+  local-hospitality-seo-audit:
+    - local SEO
+    - metadata
+    - schema
+    - sitemap
+  mobile-hospitality-responsive-audit:
+    - mobile audit
+    - responsive polish
+    - mobile booking flow
+    - viewport issues
+  hospitality-image-optimization:
+    - image optimization
+    - broken images
+    - responsive image crops
+    - next/image
+  netlify-nextjs-production-checks:
+    - Netlify deployment
+    - production checks
+    - launch readiness
+    - environment variables
+  hospitality-component-architecture:
+    - refactor components
+    - reusable template
+    - code maintainability
+    - architecture audit
+  accessibility-semantic-html-audit:
+    - accessibility
+    - semantic HTML
+    - keyboard navigation
+    - form labels
+  reservation-conversion-optimization:
+    - reservation flow
+    - booking conversion
+    - Formspree
+    - event inquiry
+  nextjs-hospitality-performance:
+    - performance
+    - Core Web Vitals
+    - LCP
+    - client components
+project_guardrails:
+  - Preserve existing brand direction before proposing a redesign.
+  - Prefer real local venue assets over generic stock imagery.
+  - Keep code edits incremental and scoped.
+  - Verify with production build and browser when visual or deployment behavior changes.
+  - Treat booking, phone, menu, hours, address, and forms as revenue-critical.

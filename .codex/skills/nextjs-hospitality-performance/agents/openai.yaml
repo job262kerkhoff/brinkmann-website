@@ -1,0 +1,4 @@
+interface:
+  display_name: "Next.js Hospitality Performance"
+  short_description: "Optimize Next.js hospitality speed"
+  default_prompt: "Use $nextjs-hospitality-performance to audit and improve perceived performance for this hospitality website."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility & Semantic HTML Audit"
+  short_description: "Audit accessible semantic HTML"
+  default_prompt: "Use $accessibility-semantic-html-audit to review accessibility and semantic HTML across this website."

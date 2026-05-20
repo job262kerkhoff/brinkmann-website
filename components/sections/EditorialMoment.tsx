@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
+const premiumEase = [0.16, 1, 0.3, 1] as const;
+
 const moments = [
   {
     time: "09:00",
@@ -26,6 +28,26 @@ const moments = [
   },
 ] as const;
 
+const momentListVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.11,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const momentRowVariants = {
+  hidden: { opacity: 0, y: 18, filter: "blur(2px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.78, ease: premiumEase },
+  },
+};
+
 export default function EditorialMoment() {
   const prefersReducedMotion = useReducedMotion();
 
@@ -46,7 +68,7 @@ export default function EditorialMoment() {
           <motion.div
             {...entrance}
             viewport={{ once: true, margin: "-120px" }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.95, ease: premiumEase }}
             className="relative"
           >
             <p className="mb-5 font-[var(--font-inter)] text-[0.7rem] font-medium uppercase tracking-[0.3em] text-[#c9a84c]">
@@ -73,32 +95,38 @@ export default function EditorialMoment() {
           </motion.div>
 
           <motion.div
-            {...entrance}
+            variants={prefersReducedMotion ? undefined : momentListVariants}
+            initial={prefersReducedMotion ? false : "hidden"}
+            whileInView={prefersReducedMotion ? undefined : "visible"}
             viewport={{ once: true, margin: "-120px" }}
-            transition={{
-              duration: 0.9,
-              delay: prefersReducedMotion ? 0 : 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
             className="border-y border-[#c9a84c]/20"
           >
             {moments.map((moment, index) => (
-              <div
+              <motion.div
                 key={moment.time}
-                className={`grid grid-cols-[5rem_1fr] gap-6 py-7 md:grid-cols-[6rem_0.95fr_1.05fr] md:gap-10 ${
+                variants={momentRowVariants}
+                className={`group relative grid grid-cols-[5rem_1fr] gap-6 overflow-hidden py-7 transition-colors duration-500 md:grid-cols-[6rem_0.95fr_1.05fr] md:gap-10 ${
                   index > 0 ? "border-t border-[#2e2620]" : ""
                 }`}
               >
-                <p className="font-[var(--font-playfair)] text-2xl text-[#e8c96a]">
+                <div
+                  className="absolute inset-y-0 left-0 w-px origin-top scale-y-0 bg-[#c9a84c]/45 transition-transform duration-700 group-hover:scale-y-100"
+                  aria-hidden
+                />
+                <div
+                  className="absolute inset-0 bg-[#c9a84c]/[0.035] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                  aria-hidden
+                />
+                <p className="relative font-[var(--font-playfair)] text-2xl text-[#e8c96a] transition-transform duration-700 group-hover:translate-x-1">
                   {moment.time}
                 </p>
-                <h3 className="font-[var(--font-playfair)] text-2xl leading-tight text-[#f5f0e8]">
+                <h3 className="relative font-[var(--font-playfair)] text-2xl leading-tight text-[#f5f0e8]">
                   {moment.label}
                 </h3>
-                <p className="col-span-full font-[var(--font-inter)] text-sm leading-relaxed text-[#9e9282] md:col-span-1 md:col-start-auto">
+                <p className="relative col-span-full font-[var(--font-inter)] text-sm leading-relaxed text-[#9e9282] transition-colors duration-500 group-hover:text-[#b8aa99] md:col-span-1 md:col-start-auto">
                   {moment.copy}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>

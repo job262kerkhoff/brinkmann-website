@@ -5,6 +5,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import { BUSINESS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 
+const premiumEase = [0.16, 1, 0.3, 1] as const;
+const MotionLink = motion(Link);
+
 const routes = [
   {
     label: "Tafel reserveren",
@@ -27,7 +30,7 @@ const routes = [
 ] as const;
 
 const routeCardClass =
-  "group flex min-h-52 flex-col justify-between p-7 transition-colors duration-300 hover:bg-[#c9a84c]/8";
+  "group relative flex min-h-52 flex-col justify-between overflow-hidden p-7 transition-colors duration-500 hover:bg-[#c9a84c]/8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#e8c96a] focus-visible:ring-offset-4 focus-visible:ring-offset-[#120e0a]";
 
 export default function ReservationCTA() {
   const prefersReducedMotion = useReducedMotion();
@@ -70,7 +73,15 @@ export default function ReservationCTA() {
               }`;
               const content = (
                 <>
-                  <div>
+                  <div
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_26%_20%,rgba(201,168,76,0.12),transparent_34%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                    aria-hidden
+                  />
+                  <div
+                    className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[#c9a84c]/55 transition-transform duration-700 group-hover:scale-x-100"
+                    aria-hidden
+                  />
+                  <div className="relative">
                     <p className="mb-4 font-[var(--font-inter)] text-[0.66rem] font-medium uppercase tracking-[0.2em] text-[#c9a84c]">
                       0{index + 1}
                     </p>
@@ -81,24 +92,40 @@ export default function ReservationCTA() {
                       {route.detail}
                     </p>
                   </div>
-                  <span className="mt-8 font-[var(--font-inter)] text-sm font-medium tracking-wide text-[#c9a84c] transition-colors duration-300 group-hover:text-[#e8c96a]">
-                    {route.cta}
+                  <span className="relative mt-8 font-[var(--font-inter)] text-sm font-medium tracking-wide text-[#c9a84c] transition-colors duration-500 group-hover:text-[#e8c96a]">
+                    <span className="inline-block transition-transform duration-500 group-hover:translate-x-1">
+                      {route.cta}
+                    </span>
                   </span>
                 </>
               );
 
               if (route.href.startsWith("tel:")) {
                 return (
-                  <a key={route.label} href={route.href} className={className}>
+                  <motion.a
+                    key={route.label}
+                    href={route.href}
+                    className={className}
+                    whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                    whileTap={prefersReducedMotion ? undefined : { y: -1 }}
+                    transition={{ duration: 0.5, ease: premiumEase }}
+                  >
                     {content}
-                  </a>
+                  </motion.a>
                 );
               }
 
               return (
-                <Link key={route.label} href={route.href} className={className}>
+                <MotionLink
+                  key={route.label}
+                  href={route.href}
+                  className={className}
+                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                  whileTap={prefersReducedMotion ? undefined : { y: -1 }}
+                  transition={{ duration: 0.5, ease: premiumEase }}
+                >
                   {content}
-                </Link>
+                </MotionLink>
               );
             })}
           </div>

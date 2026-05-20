@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
+import EditorialMoment from "@/components/sections/EditorialMoment";
 import MenuPreview from "@/components/sections/MenuPreview";
 import Terrace from "@/components/sections/Terrace";
 import ZaalverhuurTeaser from "@/components/sections/ZaalverhuurTeaser";
 import ReservationCTA from "@/components/sections/ReservationCTA";
 import Hours from "@/components/sections/Hours";
+import {
+  OPENING_HOURS,
+  OPENING_HOURS_SPECIFICATION,
+} from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Grand Café Brinkmann | Grand Café op de Grote Markt in Haarlem",
@@ -28,7 +33,8 @@ const jsonLd = {
   url: "https://www.grandcafebrinkmann.nl",
   servesCuisine: "Dutch, European",
   priceRange: "€€",
-  openingHours: ["Mo-Th 09:00-01:00", "Fr-Sa 09:00-02:00", "Su 10:00-01:00"],
+  openingHours: OPENING_HOURS,
+  openingHoursSpecification: OPENING_HOURS_SPECIFICATION,
 };
 
 export default function HomePage() {
@@ -40,6 +46,7 @@ export default function HomePage() {
       />
       <Hero />
       <About />
+      <EditorialMoment />
       <MenuPreview />
       <Terrace />
       <ZaalverhuurTeaser />

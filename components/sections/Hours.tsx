@@ -1,12 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { HOURS, BUSINESS, MAPS_EMBED_URL } from "@/lib/constants";
+import { HOURS, BUSINESS } from "@/lib/constants";
+import MapEmbed from "@/components/ui/MapEmbed";
 
 export default function Hours() {
   return (
-    <section className="py-24 md:py-32 bg-[#120e0a]">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="relative overflow-hidden border-t border-[#c9a84c]/20 bg-[#120e0a] py-24 md:py-32">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(201,168,76,0.08),transparent_30%),radial-gradient(circle_at_18%_82%,rgba(201,168,76,0.06),transparent_28%)]" />
+      <div className="relative max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -20,19 +22,19 @@ export default function Hours() {
               Openingstijden
             </p>
             <h2 className="font-[var(--font-playfair)] text-3xl md:text-4xl text-[#f5f0e8] mb-10">
-              Wanneer u langs kunt komen
+              Wanneer de deur opengaat.
             </h2>
 
-            <div className="space-y-4 mb-10">
+            <div className="mb-10 space-y-4">
               {HOURS.map((h, i) => (
                 <div
                   key={i}
-                  className="flex justify-between items-center py-3 border-b border-[#2e2620]"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-5 border-b border-[#2e2620] py-3"
                 >
                   <span className="text-[#9e9282] font-[var(--font-inter)] text-sm">
                     {h.days}
                   </span>
-                  <span className="text-[#f5f0e8] font-[var(--font-inter)] text-sm font-medium">
+                  <span className="text-right text-[#f5f0e8] font-[var(--font-inter)] text-sm font-medium tabular-nums">
                     {h.time}
                   </span>
                 </div>
@@ -56,18 +58,10 @@ export default function Hours() {
           </div>
 
           {/* Map */}
-          <div className="rounded-sm overflow-hidden border border-[#2e2620] h-80 lg:h-auto min-h-64">
-            <iframe
-              src={MAPS_EMBED_URL}
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: "invert(0.9) hue-rotate(180deg)" }}
-              allowFullScreen={false}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Locatie Grand Café Brinkmann op Google Maps"
-            />
-          </div>
+          <MapEmbed
+            title="Locatie Grand Café Brinkmann op Google Maps"
+            className="h-80 min-h-64 rounded-sm lg:h-auto"
+          />
         </motion.div>
       </div>
     </section>

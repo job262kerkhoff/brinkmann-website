@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { BUSINESS, HOURS, MAPS_EMBED_URL } from "@/lib/constants";
+import { BUSINESS, HOURS } from "@/lib/constants";
 import ContactForm from "@/components/forms/ContactForm";
+import MapEmbed from "@/components/ui/MapEmbed";
 
 export const metadata: Metadata = {
   title: "Contact | Grand Café Brinkmann Haarlem",
@@ -22,7 +23,7 @@ export default function ContactPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          {/* Left — Info + Form */}
+          {/* Left - Info + Form */}
           <div>
             {/* Contact Info */}
             <div className="mb-12">
@@ -65,12 +66,12 @@ export default function ContactPage() {
                     {HOURS.map((h) => (
                       <div
                         key={h.days}
-                        className="flex justify-between text-sm border-b border-[#2e2620] pb-2 last:border-b-0"
+                        className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-[#2e2620] pb-2 text-sm last:border-b-0"
                       >
                         <span className="text-[#9e9282] font-[var(--font-inter)]">
                           {h.days}
                         </span>
-                        <span className="text-[#f5f0e8] font-[var(--font-inter)] font-medium">
+                        <span className="text-right text-[#f5f0e8] font-[var(--font-inter)] font-medium tabular-nums">
                           {h.time}
                         </span>
                       </div>
@@ -89,19 +90,11 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right — Map */}
-          <div className="rounded-sm overflow-hidden border border-[#2e2620] h-96 lg:h-full min-h-80">
-            <iframe
-              src={MAPS_EMBED_URL}
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: "invert(0.9) hue-rotate(180deg)" }}
-              allowFullScreen={false}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Grand Café Brinkmann op de Grote Markt in Haarlem"
-            />
-          </div>
+          {/* Right - Map */}
+          <MapEmbed
+            title="Grand Café Brinkmann op de Grote Markt in Haarlem"
+            className="h-96 min-h-80 rounded-sm lg:h-full"
+          />
         </div>
       </div>
     </section>

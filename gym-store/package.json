@@ -1,0 +1,30 @@
+{
+  "name": "gym-store",
+  "version": "1.0.0",
+  "description": "Gym humor POD store — research, design, sync, email, dashboard",
+  "type": "module",
+  "scripts": {
+    "research":       "node research.js",
+    "research:watch": "node research.js --watch",
+    "server":         "node server.js",
+    "review":         "node review-designs.js",
+    "sync":           "node sync.js",
+    "sync:dry":       "node sync.js --dry-run",
+    "publish":        "node publish.js --go-live",
+    "legal":          "node generate-legal.js",
+    "emails":         "node generate-emails.js",
+    "content":        "node content-ideas.js",
+    "dashboard":      "node dashboard.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.98.0",
+    "better-sqlite3": "^12.10.0",
+    "chokidar": "^5.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "node-fetch": "^3.3.2"
+  }
+}
